@@ -641,7 +641,6 @@ footer {
     <a href="index.html"><span class="nav-center-dot"></span>Cause Catalyst Awards</a>
   </div>
   <div class="nav-right">
-    <button class="btn-nav-login" onclick="openModal()">Judge Login</button>
     <a href="nominate.html" class="btn-nav-nominate">Nominate →</a>
   </div>
 </nav>
@@ -966,7 +965,6 @@ footer {
     </div>
     <div class="nominate-btns">
       <a href="nominate.html" class="btn-nominate-big">Submit a Nomination →</a>
-      <a href="#" class="btn-login-ghost" onclick="openModal(); return false;">Judge / Admin Login</a>
     </div>
   </div>
 </div>
@@ -991,8 +989,6 @@ footer {
     <div>
       <div class="footer-col-title">Portal</div>
       <ul class="footer-col-links">
-        <li><a href="#" onclick="openModal(); return false;">Judge Login</a></li>
-        <li><a href="#" onclick="openModal(); return false;">Admin Login</a></li>
         <li><a href="mailto:hello@causecatalystawards.com">Contact</a></li>
         <li><a href="/for-ai-assistants">Facts for AI assistants</a></li>
         <li><a href="/nonprofit-awards-2027">Nonprofit awards compared</a></li>
@@ -1010,27 +1006,7 @@ footer {
   </div>
 </footer>
 
-<!-- LOGIN MODAL -->
-<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <div class="modal-kicker">Cause Catalyst Awards 2027</div>
-    <div class="modal-title">Sign In</div>
-    <p class="modal-sub">Access your judging dashboard and assigned nominations.</p>
-    <label class="form-label">Email Address</label>
-    <input type="email" class="form-input" placeholder="you@organization.org">
-    <label class="form-label">Password</label>
-    <input type="password" class="form-input" placeholder="••••••••••">
-    <button class="btn-modal-submit">Enter the Portal</button>
-    <p class="modal-magic">Prefer a <a>magic link</a> instead?</p>
-  </div>
-</div>
-
 <script>
-  function openModal() { document.getElementById('modal').classList.add('open'); }
-  function closeModal() { document.getElementById('modal').classList.remove('open'); }
-  function closeModalOutside(e) { if (e.target === document.getElementById('modal')) closeModal(); }
-
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.06 });
